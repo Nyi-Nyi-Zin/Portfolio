@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId, useState } from "react";
 import { motion } from "framer-motion";
 import { Card } from "../ui/card";
 import { Calendar, ChevronDown, MapPin } from "lucide-react";
@@ -16,6 +16,8 @@ export type ExperienceItem = {
 type ExperienceCardProps = { item: ExperienceItem };
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({ item }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const moreAchievementsId = useId();
   const previewAchievements = item.keyAchievements.slice(0, 2);
   const moreAchievements = item.keyAchievements.slice(2);
 
@@ -23,9 +25,9 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ item }) => {
     <motion.div
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className="h-full w-full"
+      className="w-full"
     >
-      <Card className="relative h-full w-full gap-5 overflow-hidden px-5 py-6 sm:px-7 sm:py-7">
+      <Card className="relative w-full gap-5 overflow-hidden px-5 py-6 sm:px-7 sm:py-7">
       {/* Left accent strip */}
       <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-violet-500 rounded-l-lg" />
 
@@ -71,7 +73,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ item }) => {
       </div>
 
       {/* Achievements section */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-col">
         {/* Section label + divider */}
         <div className="flex items-center gap-2 mb-3">
           <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground whitespace-nowrap">
@@ -99,14 +101,12 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ item }) => {
         </ul>
 
         {moreAchievements.length > 0 && (
-          <details className="group mt-auto pt-5">
-            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-medium text-violet-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 dark:text-violet-300 [&::-webkit-details-marker]:hidden">
-              <span className="group-open:hidden">View more ({moreAchievements.length})</span>
-              <span className="hidden group-open:inline">View less</span>
-              <span className="sr-only">about {item.title} at {item.company}</span>
-              <ChevronDown className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
-            </summary>
-            <ul className="mt-4 space-y-2.5">
+          <>
+            <ul
+              id={moreAchievementsId}
+              hidden={!isExpanded}
+              className="mt-2.5 space-y-2.5"
+            >
               {moreAchievements.map((achievement) => (
                 <li key={achievement} className="flex items-start gap-2.5">
                   <span className="mt-2 size-1.5 shrink-0 rounded-full bg-violet-400" />
@@ -116,7 +116,22 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ item }) => {
                 </li>
               ))}
             </ul>
-          </details>
+
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-controls={moreAchievementsId}
+              onClick={() => setIsExpanded((expanded) => !expanded)}
+              className="-ml-2 mt-3 inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-violet-700 transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:text-violet-300 dark:hover:bg-violet-950/50"
+            >
+              {isExpanded ? "View less" : `View more (${moreAchievements.length})`}
+              <span className="sr-only">about {item.title} at {item.company}</span>
+              <ChevronDown
+                className={`size-4 transition-transform motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+          </>
         )}
       </div>
       </Card>

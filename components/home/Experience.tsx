@@ -20,7 +20,7 @@ function Experience() {
         subtitle="My professional journey in software development across multiple companies and roles"
       />
 
-      <div className="grid w-full max-w-6xl grid-cols-1 items-stretch gap-4 lg:auto-rows-fr lg:grid-cols-2 lg:gap-5">
+      <div className="grid w-full max-w-6xl grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-5">
         {experience.map((item, index) => (
           <motion.div
             key={item.company}
@@ -28,7 +28,7 @@ function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.08 }}
-            className="h-full min-w-0"
+            className="min-w-0"
           >
             <ExperienceCard item={item} />
           </motion.div>
