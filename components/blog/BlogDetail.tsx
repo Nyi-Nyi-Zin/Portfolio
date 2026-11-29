@@ -77,7 +77,7 @@ export default function BlogDetail({ post }: { post: BlogPost }) {
             <div className={styles.articleByline}>
               <div className={styles.author}>
                 <Image src="/Miracle.jpg" width={44} height={44} alt="" className="size-11 rounded-full object-cover" />
-                <div><Link href="/" className="text-sm font-semibold hover:text-primary">Nyi Nyi Zin</Link><p className="mt-0.5 text-xs text-muted-foreground">{lang === "mm" ? "Software Developer" : "Software developer & lifelong learner"}</p></div>
+                <div><Link href="/" className="text-sm font-semibold hover:text-primary">Nyi Nyi Zin</Link><p className="mt-0.5 text-xs text-muted-foreground">{lang === "mm" ? "Software Developer" : "Software developer"}</p></div>
               </div>
               <div className={styles.articleMetadata}><span><CalendarDays className="size-4" aria-hidden="true" /><time dateTime={post.createdAt}>{blogDate(post.createdAt, lang)}</time></span><span><Clock3 className="size-4" aria-hidden="true" />{readingTime(translation.detail, contentLang === "my" ? "mm" : "en")}</span></div>
             </div>
