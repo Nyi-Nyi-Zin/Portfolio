@@ -54,7 +54,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   };
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="icon" aria-label="Choose color theme" className={cn("rounded-full", className)}>
           {theme === "light" && <Sun className="h-5 w-5" />}
@@ -64,13 +64,13 @@ export function ThemeToggle({ className }: { className?: string }) {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="z-[80]">
-        <DropdownMenuItem onClick={() => changeTheme("light")}>
+        <DropdownMenuItem onSelect={() => changeTheme("light")}>
           <Sun className="mr-2 h-4 w-4" /> Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("dark")}>
+        <DropdownMenuItem onSelect={() => changeTheme("dark")}>
           <Moon className="mr-2 h-4 w-4" /> Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("system")}>
+        <DropdownMenuItem onSelect={() => changeTheme("system")}>
           <Monitor className="mr-2 h-4 w-4" /> System
         </DropdownMenuItem>
       </DropdownMenuContent>
