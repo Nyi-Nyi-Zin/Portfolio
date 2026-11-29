@@ -83,7 +83,7 @@ function MainNavbar() {
           <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-6">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-2 rounded-lg py-2 text-sm text-muted-foreground transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary 2xl:text-base dark:hover:text-blue-400"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#2563eb] bg-[#eff6ff] px-4 text-sm font-medium text-[#2563eb] transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary 2xl:h-10 2xl:text-base dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950"
             >
               <BookOpen className="size-4" aria-hidden="true" />
               Journal
