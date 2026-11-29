@@ -41,7 +41,7 @@ export default function BlogLayout({
   return (
     <>
       <BlogNavBar />
-      <main className="lg:col-span-8">{children}</main>
+      <main className="bg-background [--background:var(--portfolio-page-background)] lg:col-span-8">{children}</main>
       {/* <Footer /> */}
     </>
   );

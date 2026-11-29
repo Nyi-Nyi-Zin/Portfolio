@@ -61,13 +61,13 @@ function MainNavbar() {
     <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
       <nav
         id="main-navbar"
-        className="sticky top-0 z-50 border-b border-border/70 bg-background/95 text-foreground backdrop-blur-xl"
+        className="sticky top-0 z-50 bg-portfolio-navbar text-foreground shadow-xs"
         aria-label="Main navigation"
       >
         <div className="mx-4 flex items-center justify-between gap-4 py-2.5 md:mx-8 2xl:mx-10">
           <Brand />
 
-          <ul className="hidden items-center gap-1 rounded-xl border p-1.5 shadow-lg xl:flex xl:[&_button]:px-2 xl:[&_button]:text-sm 2xl:gap-2 2xl:p-2 2xl:[&_button]:px-3 bg-muted/50">
+          <ul className="hidden items-center gap-1 rounded-xl border p-1.5 shadow-lg xl:flex xl:[&_button]:px-2 xl:[&_button]:text-sm 2xl:gap-2 2xl:p-2 2xl:[&_button]:px-3 dark:bg-[#1A222F]">
             {navLinks.map((link) => (
               <li key={link.id}>
                 <NavButton
@@ -117,7 +117,7 @@ function MainNavbar() {
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-slate-950/30 xl:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 top-0 z-[70] max-h-dvh overflow-y-auto bg-background text-foreground shadow-xl focus:outline-none xl:hidden"
+          className="fixed inset-x-0 top-0 z-[70] max-h-dvh overflow-y-auto bg-portfolio-navbar text-foreground shadow-xl focus:outline-none xl:hidden"
         >
           <Dialog.Title className="sr-only">Navigation menu</Dialog.Title>
           <div className="mx-4 flex items-center justify-between gap-3 py-2.5 md:mx-8">

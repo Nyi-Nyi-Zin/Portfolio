@@ -35,7 +35,7 @@ export default function Index() {
         ),
       )}
       <Navbar />
-      <main className="portfolio-main flex w-full flex-col bg-zinc-50 px-4 font-sans sm:px-6 lg:px-8 dark:bg-[#0F172A]">
+      <main className="portfolio-main flex w-full flex-col bg-portfolio-page px-4 font-sans sm:px-6 lg:px-8">
         <Home />
 
         <AiAssistant />
