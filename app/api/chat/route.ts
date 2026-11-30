@@ -1,4 +1,3 @@
-import { google } from "@ai-sdk/google";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { convertToModelMessages, streamText } from "ai";
 import { resumeProfile } from "@/lib/resume-profile";
@@ -13,12 +12,9 @@ const openrouter = createOpenAICompatible({
 
 export async function POST(req: Request) {
   const { messages } = await req.json();
-  const model = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim()
-    ? google("gemini-3.5-flash-lite")
-    : openrouter("meta-llama/llama-3.1-70b-instruct");
 
   const result = streamText({
-    model,
+    model: openrouter("google/gemma-4-31b-it:free"),
 
     system: `
 You are the official AI assistant embedded in Nyi Nyi Zin's personal portfolio website.
