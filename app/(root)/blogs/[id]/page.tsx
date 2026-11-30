@@ -15,30 +15,42 @@ type Props = {
 };
 
 const findPost = cache(async (id: string): Promise<SerializedBlogPost | null> => {
+  const defaultPost = defaultBlogPosts.find((post) => post.id === id);
+
   if (!process.env.DATABASE_URL) {
-    return defaultBlogPosts.find((post) => post.id === id) ?? null;
+    return defaultPost ?? null;
   }
 
   try {
     const post = await prisma.blog.findUnique({ where: { id } });
 
     if (post) {
+      // Prefer the revised article text until the matching database copy catches up.
+      const revisedPost =
+        (id === "javascript-event-loop" || id === "data-analysis-workflow") &&
+        defaultPost &&
+        Date.parse(defaultPost.updatedAt) > post.updatedAt.getTime()
+          ? defaultPost
+          : undefined;
+
       return {
         id: post.id,
         image: resolveBlogImage(post.id, post.image),
         createdAt: post.createdAt.toISOString(),
-        updatedAt: post.updatedAt.toISOString(),
-        translations: post.translations as unknown as {
-          en: BlogTranslations;
-          mm: BlogTranslations;
-        },
+        updatedAt: revisedPost?.updatedAt ?? post.updatedAt.toISOString(),
+        translations:
+          revisedPost?.translations ??
+          (post.translations as unknown as {
+            en: BlogTranslations;
+            mm: BlogTranslations;
+          }),
       };
     }
   } catch (error) {
     console.error("Unable to load the requested database blog post.", error);
   }
 
-  return defaultBlogPosts.find((post) => post.id === id) ?? null;
+  return defaultPost ?? null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
