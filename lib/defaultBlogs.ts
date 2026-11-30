@@ -7,6 +7,7 @@ export const defaultBlogPosts = [...journalPosts, ...posts] as SerializedBlogPos
 
 const legacyBlogImages = new Map([
   ["javascript-event-loop", ["/blog/facebook/javascript-event-loop.webp"]],
+  ["server-types-and-infrastructure", ["/blog/server-rack-banner.webp"]],
   [
     "data-analysis-workflow",
     ["/blog/data-analysis-workflow.webp", "/blog/data-analysis-workflow-v2.webp"],
