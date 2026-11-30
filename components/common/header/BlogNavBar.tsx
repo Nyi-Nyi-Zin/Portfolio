@@ -21,8 +21,8 @@ export default function BlogNavBar() {
     url.searchParams.set("lang", next);
     window.history.replaceState(null, "", url);
   };
-  return <nav className="sticky top-0 z-50 bg-portfolio-navbar text-foreground shadow-xs" aria-label="Journal navigation">
-    <div className="mx-auto flex min-h-20 max-w-[1280px] items-center justify-between gap-2 px-3 sm:gap-6 sm:px-8">
+  return <nav className="sticky top-0 z-50 pt-2 text-foreground dark:bg-portfolio-page" aria-label="Journal navigation">
+    <div className="mx-2 flex min-h-20 items-center justify-between gap-1 rounded-xl border border-slate-200 bg-portfolio-navbar px-2 shadow-xs sm:mx-4 sm:gap-4 md:mx-8 2xl:mx-10 dark:border-[#38445c] dark:bg-[#212c40]">
       <Brand />
       <div className="hidden items-center gap-7 lg:flex">
         <Link href="/" className="inline-flex items-center gap-1.5 rounded-md py-2 text-sm text-muted-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">{lang === "mm" ? "ပင်မစာမျက်နှာ" : "Portfolio"}<ArrowUpRight className="size-3.5" aria-hidden="true" /></Link>
