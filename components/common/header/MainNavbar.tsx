@@ -64,7 +64,7 @@ function MainNavbar() {
         className="sticky top-0 z-50 pt-2 text-foreground"
         aria-label="Main navigation"
       >
-        <div className="mx-4 flex items-center justify-between gap-4 rounded-none border border-slate-200 bg-portfolio-navbar px-2 py-2.5 shadow-xs md:mx-8 xl:gap-3 2xl:mx-10 2xl:gap-4 dark:border-[#38445c] dark:bg-[#212c40]">
+        <div className="mx-4 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-portfolio-navbar px-2 py-2.5 shadow-xs md:mx-8 xl:gap-3 2xl:mx-10 2xl:gap-4 dark:border-[#38445c] dark:bg-[#212c40]">
           <Brand />
 
           <ul className="hidden items-center gap-1 rounded-xl border p-1.5 shadow-lg xl:flex xl:[&_button]:px-1.5 xl:[&_button]:text-sm 2xl:gap-2 2xl:p-2 2xl:[&_button]:px-3 dark:bg-[#1A222F]">
