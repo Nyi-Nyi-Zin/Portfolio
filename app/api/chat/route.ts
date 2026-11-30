@@ -4,6 +4,8 @@ import { resumeProfile } from "@/lib/resume-profile";
 
 export const maxDuration = 30;
 
+const primaryModel = "google/gemma-4-31b-it:free";
+
 const openrouter = createOpenAICompatible({
   name: "openrouter",
   apiKey: process.env.OPENROUTER_API_KEY!,
@@ -14,7 +16,16 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: openrouter("google/gemma-4-31b-it:free"),
+    model: openrouter(primaryModel),
+    providerOptions: {
+      openrouter: {
+        models: [
+          primaryModel,
+          "google/gemma-4-26b-a4b-it:free",
+          "baidu/ernie-5.5-flash-preview:free",
+        ],
+      },
+    },
 
     system: `
 You are the official AI assistant embedded in Nyi Nyi Zin's personal portfolio website.
