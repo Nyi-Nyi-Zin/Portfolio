@@ -10,7 +10,11 @@ const legacyBlogImages = new Map([
   ["server-types-and-infrastructure", ["/blog/server-rack-banner.webp"]],
   [
     "data-analysis-workflow",
-    ["/blog/data-analysis-workflow.webp", "/blog/data-analysis-workflow-v2.webp"],
+    [
+      "/blog/data-analysis-workflow.webp",
+      "/blog/data-analysis-workflow-v2.webp",
+      "/blog/data-analysis-workflow-banner.webp",
+    ],
   ],
 ]);
 
