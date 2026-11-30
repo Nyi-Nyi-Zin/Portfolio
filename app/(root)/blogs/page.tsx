@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { defaultBlogPosts } from "@/lib/defaultBlogs";
+import { defaultBlogPosts, resolveBlogImage } from "@/lib/defaultBlogs";
 import BlogPostListClient from "./BlogPostListClient";
 import type { SerializedBlogPost, BlogTranslations } from "@/types/blogs";
 
@@ -25,7 +25,7 @@ export default async function BlogPage() {
 
       return {
         id: b.id,
-        image: b.image,
+        image: resolveBlogImage(b.id, b.image),
         createdAt: b.createdAt.toISOString(),
         updatedAt: b.updatedAt.toISOString(),
         translations,

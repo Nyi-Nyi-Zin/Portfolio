@@ -1,6 +1,6 @@
 import BlogDetail from "@/components/blog/BlogDetail";
 import { prisma } from "@/lib/prisma";
-import { defaultBlogPosts } from "@/lib/defaultBlogs";
+import { defaultBlogPosts, resolveBlogImage } from "@/lib/defaultBlogs";
 import type { BlogPost } from "@/components/blog/BlogDetail";
 import type { Metadata } from "next";
 import type { BlogTranslations, SerializedBlogPost } from "@/types/blogs";
@@ -25,7 +25,7 @@ const findPost = cache(async (id: string): Promise<SerializedBlogPost | null> =>
     if (post) {
       return {
         id: post.id,
-        image: post.image,
+        image: resolveBlogImage(post.id, post.image),
         createdAt: post.createdAt.toISOString(),
         updatedAt: post.updatedAt.toISOString(),
         translations: post.translations as unknown as {
