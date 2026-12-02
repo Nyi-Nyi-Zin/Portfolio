@@ -267,9 +267,19 @@ export const projects: ProjectItem[] = [
   {
     "slug": "restaurant-pos-saas",
     "title": "Restaurant POS SaaS",
-    "description": "A SaaS restaurant point-of-sale platform with separate customer, restaurant-owner, and centralized admin interfaces.",
+    "description": "Waansaung is a multi-branch restaurant POS platform that connects table-side QR ordering, staff checkout, and owner reporting.\n\nDiners scan a table QR code to browse the menu, place orders, and follow their order status in real time. Staff manage orders and payments in the POS app, while owners and managers track branch sales, cash movements, and order activity from a mobile dashboard. Platform administrators manage restaurants centrally, with role-based access controlling which branches and data each user can see.\n\nWhen a checkout response times out, the platform records the event in the owner’s Self-Order report. Retrying the same checkout reuses its original idempotency key to prevent duplicate orders.",
     "image": "/projectImages/generated/restaurant-pos-saas.webp",
-    "techStack": [],
+    "techStack": [
+      "Next.js",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Socket.IO",
+      "Docker"
+    ],
     "featured": true
   },
   {
